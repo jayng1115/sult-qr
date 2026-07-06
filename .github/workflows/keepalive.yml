@@ -1,0 +1,17 @@
+name: Supabase keepalive backup
+
+on:
+  schedule:
+    # Every 3 days, independent of the Vercel Cron job, as a redundant trigger
+    # against Supabase's 7-day pause-on-inactivity for free-tier projects.
+    - cron: "0 4 */3 * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit keepalive endpoint
+        run: |
+          curl -fsS -X GET "${{ secrets.APP_URL }}/api/cron/keepalive" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
