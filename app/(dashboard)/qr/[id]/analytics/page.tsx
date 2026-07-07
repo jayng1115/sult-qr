@@ -40,34 +40,34 @@ export default async function QrAnalyticsPage({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-xl font-semibold text-neutral-900">
+        <h1 className="text-xl font-semibold text-neutral-100">
           {qrCode.label} — Analytics
         </h1>
-        <p className="text-sm text-neutral-500">{allScans.length} total scans</p>
+        <p className="text-sm text-neutral-400">{allScans.length} total scans</p>
       </div>
 
-      <section className="rounded-lg border border-neutral-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-semibold text-neutral-700">Scans over time</h2>
+      <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+        <h2 className="mb-3 text-sm font-semibold text-neutral-300">Scans over time</h2>
         <ScansOverTimeChart data={groupByDay(allScans)} />
       </section>
 
       <div className="grid gap-6 md:grid-cols-3">
-        <section className="rounded-lg border border-neutral-200 bg-white p-4">
-          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Device type</h2>
+        <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-300">Device type</h2>
           <BreakdownBarChart data={groupByDeviceType(allScans)} />
         </section>
-        <section className="rounded-lg border border-neutral-200 bg-white p-4">
-          <h2 className="mb-3 text-sm font-semibold text-neutral-700">OS</h2>
+        <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-300">OS</h2>
           <BreakdownBarChart data={groupByOs(allScans)} />
         </section>
-        <section className="rounded-lg border border-neutral-200 bg-white p-4">
-          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Browser</h2>
+        <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-300">Browser</h2>
           <BreakdownBarChart data={groupByBrowser(allScans)} />
         </section>
       </div>
 
-      <section className="rounded-lg border border-neutral-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-semibold text-neutral-700">Location</h2>
+      <section className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
+        <h2 className="mb-3 text-sm font-semibold text-neutral-300">Location</h2>
         <BreakdownBarChart data={groupByLocation(allScans)} />
       </section>
     </div>

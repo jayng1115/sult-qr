@@ -8,7 +8,7 @@ export default async function ComparePage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-xl font-semibold text-neutral-900">
+      <h1 className="mb-4 text-xl font-semibold text-neutral-100">
         Compare campaigns
       </h1>
       <CompareClient qrCodes={qrCodes} />

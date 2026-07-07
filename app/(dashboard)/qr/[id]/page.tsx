@@ -27,21 +27,21 @@ export default async function QrDetailPage({
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div>
-        <h1 className="mb-1 text-xl font-semibold text-neutral-900">
+        <h1 className="mb-1 text-xl font-semibold text-neutral-100">
           {qrCode.label}
         </h1>
-        <p className="mb-4 text-sm text-neutral-500">{redirectUrl}</p>
+        <p className="mb-4 text-sm text-neutral-400">{redirectUrl}</p>
         <EditForm qrCode={qrCode} />
       </div>
 
       <div>
-        <div className="rounded-lg border border-neutral-200 bg-white p-6 text-center">
+        <div className="rounded-lg border border-neutral-800 bg-white p-6 text-center">
           <img
             src={`/api/qr/${qrCode.id}/download?format=png&size=400`}
             alt={`QR code for ${qrCode.label}`}
             className="mx-auto mb-4 h-64 w-64"
           />
-          <div className="flex justify-center gap-3 text-sm">
+          <div className="flex justify-center gap-3 text-sm text-neutral-900">
             <a
               href={`/api/qr/${qrCode.id}/download?format=png&size=2000`}
               className="rounded-md border border-neutral-300 px-3 py-1.5 hover:bg-neutral-50"
@@ -58,7 +58,7 @@ export default async function QrDetailPage({
         </div>
         <Link
           href={`/qr/${qrCode.id}/analytics`}
-          className="mt-4 block rounded-md bg-neutral-900 px-4 py-2 text-center text-sm font-medium text-white"
+          className="mt-4 block rounded-md bg-neutral-100 px-4 py-2 text-center text-sm font-medium text-neutral-900 hover:bg-white"
         >
           View analytics
         </Link>

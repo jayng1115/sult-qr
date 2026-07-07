@@ -7,17 +7,17 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
+    <div className="min-h-screen bg-neutral-950">
+      <header className="border-b border-neutral-800 bg-neutral-900">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <nav className="flex items-center gap-4 text-sm font-medium text-neutral-700">
-            <Link href="/dashboard" className="hover:text-neutral-950">
+          <nav className="flex items-center gap-4 text-sm font-medium text-neutral-300">
+            <Link href="/dashboard" className="hover:text-neutral-50">
               QR Codes
             </Link>
-            <Link href="/qr/new" className="hover:text-neutral-950">
+            <Link href="/qr/new" className="hover:text-neutral-50">
               New QR
             </Link>
-            <Link href="/compare" className="hover:text-neutral-950">
+            <Link href="/compare" className="hover:text-neutral-50">
               Compare
             </Link>
           </nav>
