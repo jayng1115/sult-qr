@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <!--
+    Import via Task Scheduler > Action > Import Task...
+    Before importing, edit the two <Arguments>/<WorkingDirectory> paths below
+    to match where you cloned night-editor, and set the trigger time you want.
+  -->
+  <RegistrationInfo>
+    <Description>Runs night-editor overnight to prep a CapCut draft.</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-07-23T02:30:00</StartBoundary>
+      <Enabled>true</Enabled>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <WakeToRun>true</WakeToRun>
+    <ExecutionTimeLimit>PT2H</ExecutionTimeLimit>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>C:\Path\To\night-editor\.venv\Scripts\night-editor.exe</Command>
+      <Arguments>--config C:\Path\To\night-editor\config.toml</Arguments>
+      <WorkingDirectory>C:\Path\To\night-editor</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

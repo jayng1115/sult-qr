@@ -1,0 +1,29 @@
+[project]
+name = "night-editor"
+version = "0.1.0"
+description = "Overnight agentic video editor: sequences raw footage, picks a hook and cliffhanger, and writes a ready-to-open CapCut draft."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "typer>=0.12",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+transcribe = ["faster-whisper>=1.0"]
+ai = ["anthropic>=0.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+night-editor = "night_editor.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

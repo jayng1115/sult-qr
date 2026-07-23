@@ -1,0 +1,43 @@
+# Copy to config.toml and fill in your paths.
+# All paths must be absolute Windows paths (raw strings / forward slashes both work).
+
+[paths]
+# Folder where you drop raw footage before bed.
+input_dir = "C:/Users/you/Videos/RawFootage"
+
+# CapCut's draft/projects folder. Default for CapCut International on Windows:
+#   %LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft
+# Run `echo %LOCALAPPDATA%` in cmd to confirm yours.
+capcut_drafts_dir = "C:/Users/you/AppData/Local/CapCut/User Data/Projects/com.lveditor.draft"
+
+# Where night-editor keeps transcript caches, edit plans, and morning reports.
+work_dir = "C:/Users/you/night-editor-workdir"
+
+[filename_sequence]
+# Regexes tried in order against each filename (without extension) to extract a
+# sort key. First capture group must be an integer. Add your own convention here.
+patterns = [
+    '^(\d+)[_\-]',      # 01_intro.mp4, 02-scene.mov
+    '(\d+)$',           # scene02.mp4
+    'clip[_\-]?(\d+)',  # clip_3.mp4, clip3.mov
+]
+video_extensions = [".mp4", ".mov", ".mkv", ".m4v"]
+
+[transcription]
+enabled = true
+model_size = "medium"          # tiny/base/small/medium/large-v3
+device = "auto"                # auto/cpu/cuda
+
+[hook_selection]
+# "ai" uses Claude on transcripts to judge the best hook/cliffhanger.
+# "heuristic" never calls an API: picks by speech energy / motion / scene-change score.
+mode = "ai"
+model = "claude-sonnet-5"
+
+[subtitles]
+# Defaults if you don't pass --font-size / --placement / --font-color / --font-family
+# on the command line. CLI flags always win.
+font_size = 48
+placement = "bottom-center"    # bottom-center | top-center | middle-center | x%,y%
+font_color = "#FFFFFF"
+font_family = "Poppins"

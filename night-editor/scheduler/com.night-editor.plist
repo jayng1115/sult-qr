@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd alternative. Edit the paths below, then:
+    cp com.night-editor.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.night-editor.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.night-editor</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/path/to/night-editor/.venv/bin/night-editor</string>
+        <string>--config</string>
+        <string>/path/to/night-editor/config.toml</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/path/to/night-editor</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>2</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/tmp/night-editor.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/night-editor.err.log</string>
+</dict>
+</plist>
